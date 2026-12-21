@@ -8,7 +8,7 @@
 
 - [Project Overview](#project-overview)
 - [Purpose of the Application](#purpose-of-the-application)
-- [Test Accounts Login Details](#test-accounts-login-details)
+- [Demonstration Access](#demonstration-access)
 - [Project Milestones](#project-milestones)
 - [Project Team](#project-team)
 - [Technology Stack](#technology-stack)
@@ -62,23 +62,11 @@ The project follows an MVP-first approach and was developed incrementally across
 
 ---
 
-## Test Accounts Login Details
+## Demonstration Access
 
-The following test accounts have been created to allow quick and easy access to the system during testing and evaluation.
+Contact the repository owner for authorised demonstration access. Use a dedicated test environment with synthetic data only; do not access or enter real customer records.
 
-Manager Account
-Email: lubiejewskidaniel@gmail.com
-
-Agent Account
-Email: danielharlow204@gmail.com
-
-Password
-The same password is used for both accounts:
-123456
-
-These accounts were created specifically for demonstration, testing,
-and assessment purposes to allow reviewers to access both manager
-and agent functionality without additional setup.
+---
 
 ## Project Milestones
 
@@ -468,20 +456,7 @@ firebase deploy --only firestore:rules
 Working website is available online:
 https://icp-qho635-bx9l6zk4m-daniels-projects-536097e1.vercel.app/
 
-Login details for agent and manager:
-Manager Account
-Email: lubiejewskidaniel@gmail.com
-
-Agent Account
-Email: danielharlow204@gmail.com
-
-Password
-The same password is used for both accounts:
-123456
-
-These accounts were created specifically for demonstration, testing,
-and assessment purposes to allow reviewers to access both manager
-and agent functionality without additional setup.
+For demonstration access, see [Demonstration Access](#demonstration-access).
 
 ---
 
