@@ -1,4 +1,60 @@
-# PLMS – Property Lead Management System
+<p align="center"><img src="plms-banner.png" alt="PLMS — Property Lead Management System" width="100%"></p>
+
+<h1 align="center">Property Lead Management System</h1>
+<p align="center"><strong>Full-Stack Engineering · Client-Focused Delivery · Agile Project Management</strong></p>
+<p align="center">A CRM-style application for organising property sales enquiries, coordinating agent workloads and tracking the customer journey from initial contact to outcome.</p>
+<p align="center"><a href="#solution-architecture">Architecture</a> &nbsp;·&nbsp; <a href="#project-milestones">Delivery</a> &nbsp;·&nbsp; <a href="#project-team">Team</a> &nbsp;·&nbsp; <a href="#testing">Testing</a></p>
+
+| Delivery context | Team | Incremental delivery | Solution |
+| :--- | :--- | :--- | :--- |
+| Industrial Consulting Project · Solent University | 5-person Agile team | 3 sprint milestones | CRM-style MVP · Next.js and Firebase |
+
+## Engineering highlights
+
+- **Business workflow:** centralised lead capture, agent assignment, configurable status pipeline, follow-ups and reporting.
+- **Full-stack integration:** Next.js and React, Firebase Authentication, Firestore and server-side operations using Firebase Admin; SMTP email through Nodemailer.
+- **Role separation:** managers oversee leads and agent workload; sales agents work with assigned leads.
+- **Incremental delivery:** requirements and planning, proof of concept, and MVP delivery through a collaborative feature-ownership model.
+
+### Individual contribution — Daniel Lubiejewski
+
+Daniel served as Project Manager of the five-person development team, coordinating the Agile delivery process, team communication, sprint planning and technical development. The team worked collaboratively using GitHub and Jira, with responsibilities organised around feature ownership. See [Project Team](#project-team) for full attribution.
+
+The system was developed in the context of a university industrial consulting brief. This portfolio presents the engineering work, not customer records or commercially sensitive information.
+
+## Solution architecture
+
+```mermaid
+flowchart TD
+    E[Public enquiry form] --> U[Unassigned lead]
+    M[Manager dashboard] --> A[Lead capture and assignment]
+    C[Manual entry or CSV import] --> A
+    U --> A
+    A --> F[(Firestore lead records)]
+    I[Firebase Authentication] --> M
+    I --> G[Sales agent dashboard]
+    G --> P[Assigned lead workflow]
+    P --> F
+    P --> L[Activities and follow-ups]
+    P --> S[Email communication]
+    S --> N[Server-side SMTP / Nodemailer]
+    F --> R[Manager reporting]
+```
+
+*Conceptual view of the MVP workflow and supporting services. Authentication and Firestore rules provide access-control mechanisms; deployment configuration and server-side authorisation must also be validated.*
+
+### Lead lifecycle
+
+```mermaid
+flowchart LR
+    N[New] --> C[Contacted] --> Q[Qualified] --> V[Viewing scheduled] --> G[Negotiation]
+    G --> W[Won]
+    G --> L[Lost]
+```
+
+*Illustrative default pipeline, not a rigid transition policy. Statuses are configurable by managers.*
+
+---
 
 > A web-based CRM-style application for capturing, managing, tracking, and converting property sales leads.
 
@@ -190,7 +246,7 @@ The MVP implements the core functionality required for a property lead managemen
 
 ## Authentication and Authorisation
 
-The application includes secure authentication using Firebase Authentication.
+The application uses Firebase Authentication for identity management.
 
 Implemented features:
 
@@ -356,7 +412,7 @@ These reports provide a simple visual summary of the sales pipeline and agent wo
 
 The project includes Firestore Security Rules in [`firestore.rules`](./firestore.rules).
 
-The rules enforce role-based access control:
+The repository contains rules designed to enforce role-based access control:
 
 - Managers can read and manage all leads
 - Agents can only read leads assigned to them
@@ -370,36 +426,19 @@ The project also includes [`firebase.json`](./firebase.json), which links the Fi
 
 Firebase Storage rules were not included because file management was treated as an optional feature and was not implemented in the MVP.
 
+**Security boundary:** The public enquiry workflow permits unauthenticated creation of unassigned lead records under the current Firestore rules. Before production use, validate the full write schema and abuse protections, server-side authorisation, access rules, account security and deletion behaviour. The presence of security rules does not establish independent security assurance or regulatory compliance.
+
 ---
 
 ## Environment Variables
 
-The project uses environment variables for Firebase and SMTP configuration.
+Use the repository's [environment variable template](.env.example) as the configuration reference for a separate local test environment.
 
-Create a `.env.local` file for local development and configure the required values.
-
-```env
-NEXT_PUBLIC_FIREBASE_API_KEY=
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
-NEXT_PUBLIC_FIREBASE_APP_ID=
-
-FIREBASE_PROJECT_ID=
-FIREBASE_CLIENT_EMAIL=
-FIREBASE_PRIVATE_KEY=
-
-SMTP_HOST=
-SMTP_PORT=
-SMTP_USER=
-SMTP_PASS=
-SMTP_FROM=
-
-CRON_SECRET=
+```bash
+cp .env.example .env.local
 ```
 
-Actual environment values should not be committed to the repository.
+Fill in your own Firebase client and Admin SDK configuration, SMTP settings and cron authentication secret. Keep server-side credentials outside version control and never expose them through public client variables. Do not connect local development to a live customer database.
 
 ---
 
@@ -453,7 +492,7 @@ Firestore rules can be deployed with Firebase CLI:
 firebase deploy --only firestore:rules
 ```
 
-Working website is available online:
+Previously documented deployment URL (current availability and access permissions have not been independently verified):
 https://icp-qho635-bx9l6zk4m-daniels-projects-536097e1.vercel.app/
 
 For demonstration access, see [Demonstration Access](#demonstration-access).
@@ -462,7 +501,7 @@ For demonstration access, see [Demonstration Access](#demonstration-access).
 
 ## Testing
 
-The project includes testing for selected business logic and application behaviour.
+The project includes Jest and React Testing Library configuration and documented testing for selected business logic and application behaviour. The following describes the original project validation; it is not a new test run or independent audit.
 
 Testing areas include:
 
