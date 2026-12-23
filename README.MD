@@ -24,33 +24,13 @@ The system was developed in the context of a university industrial consulting br
 
 ## Solution architecture
 
-```mermaid
-flowchart TD
-    E[Public enquiry form] --> U[Unassigned lead]
-    M[Manager dashboard] --> A[Lead capture and assignment]
-    C[Manual entry or CSV import] --> A
-    U --> A
-    A --> F[(Firestore lead records)]
-    I[Firebase Authentication] --> M
-    I --> G[Sales agent dashboard]
-    G --> P[Assigned lead workflow]
-    P --> F
-    P --> L[Activities and follow-ups]
-    P --> S[Email communication]
-    S --> N[Server-side SMTP / Nodemailer]
-    F --> R[Manager reporting]
-```
+![System architecture diagram — icp-qho635-PLMS](architecture.svg)
 
 *Conceptual view of the MVP workflow and supporting services. Authentication and Firestore rules provide access-control mechanisms; deployment configuration and server-side authorisation must also be validated.*
 
 ### Lead lifecycle
 
-```mermaid
-flowchart LR
-    N[New] --> C[Contacted] --> Q[Qualified] --> V[Viewing scheduled] --> G[Negotiation]
-    G --> W[Won]
-    G --> L[Lost]
-```
+![Workflow diagram — icp-qho635-PLMS](workflow.svg)
 
 *Illustrative default pipeline, not a rigid transition policy. Statuses are configurable by managers.*
 
